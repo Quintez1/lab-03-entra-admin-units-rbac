@@ -1,0 +1,20 @@
+digraph Incident {
+  graph [rankdir=TB,bgcolor="white",pad=.25,nodesep=.28,ranksep=.34,fontname="DejaVu Sans",labelloc=t,label=<<FONT POINT-SIZE="22" COLOR="#122542"><B>INC-IAM-003 | Troubleshooting flow</B></FONT><BR/><FONT POINT-SIZE="11" COLOR="#536579">Least privilege and offboarding preservation</FONT>>,dpi=145];
+  node [shape=box,style="rounded,filled",color="#b9c9db",fillcolor="#f3f7fb",fontcolor="#122542",fontname="DejaVu Sans",fontsize=12,margin="0.18,0.12"];
+  edge [color="#59718c",arrowsize=.65,penwidth=1.6,fontname="DejaVu Sans",fontsize=10];
+  denied [label=<<B>Reproduce contractor reset denial</B><BR/><FONT POINT-SIZE="10">India has Finance scope only</FONT>>, color="#b94444",fillcolor="#fff1f1"];
+  scope [label=<<B>Investigate role and target membership</B><BR/><FONT POINT-SIZE="10">Caleb has no AU membership; disabled</FONT>>];
+  remediate [label=<<B>Correct administrative scope</B><BR/><FONT POINT-SIZE="10">Create IT AU; retain Finance; add IT-scoped role</FONT>>,color="#2563eb",fillcolor="#e5efff"];
+  retry [label=<<B>Retry contractor operation</B><BR/><FONT POINT-SIZE="10">Still denied; account-state restriction suspected</FONT>>,color="#ce8b2d",fillcolor="#fff4e2"];
+  compare [label=<<B>Use enabled IT comparison identity</B><BR/><FONT POINT-SIZE="10">Do not re-enable offboarded contractor</FONT>>,color="#2563eb",fillcolor="#e5efff"];
+  it [label=<<B>IT test account</B><BR/><FONT COLOR="#116b4f" POINT-SIZE="10">Reset succeeds</FONT>>,color="#16805c",fillcolor="#e8f6ef"];
+  finance [label=<<B>Finance regression</B><BR/><FONT COLOR="#116b4f" POINT-SIZE="10">Reset succeeds</FONT>>,color="#16805c",fillcolor="#e8f6ef"];
+  sales [label=<<B>Sales negative test</B><BR/><FONT COLOR="#b94444" POINT-SIZE="10">Reset denied</FONT>>,color="#16805c",fillcolor="#e8f6ef"];
+  audit [label=<<B>Audit actor and target</B><BR/><FONT POINT-SIZE="10">IT reset success recorded</FONT>>];
+  close [label=<<B>Close lab incident</B><BR/><FONT POINT-SIZE="10">IT support capability validated; Caleb remains disabled</FONT>>,color="#16805c",fillcolor="#e8f6ef"];
+  denied -> scope -> remediate -> retry -> compare;
+  compare -> it; compare -> finance; compare -> sales;
+  {rank=same; it; finance; sales;}
+  it -> audit; finance -> audit; sales -> audit;
+  audit -> close;
+}

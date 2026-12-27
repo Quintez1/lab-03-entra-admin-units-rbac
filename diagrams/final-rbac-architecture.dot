@@ -1,0 +1,24 @@
+digraph RBAC {
+  graph [rankdir=TB, bgcolor="#ffffff", pad=.3, nodesep=.30, ranksep=.52, fontname="DejaVu Sans", labelloc=t, label=<<FONT POINT-SIZE="22" COLOR="#122542"><B>Final administrative scope</B></FONT><BR/><FONT POINT-SIZE="11" COLOR="#536579">Microsoft Entra ID | Lab 03</FONT>>, dpi=145];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", color="#c5d2e1", fillcolor="#f4f7fb", fontcolor="#122542", margin="0.15,0.12", fontsize=12];
+  edge [fontname="DejaVu Sans", fontsize=10, arrowsize=.65, color="#536579", penwidth=1.7];
+  tenant [label="Dedicated Entra ID lab tenant", fillcolor="#122542", color="#122542", fontcolor="#ffffff"];
+  india [label=<<B>India Douglas</B><BR/><FONT POINT-SIZE="10">Helpdesk Administrator</FONT><BR/><FONT POINT-SIZE="10">Two direct AU-scoped assignments</FONT>>, fillcolor="#e5efff", color="#2563eb"];
+  finance [label=<<B>Finance AU</B><BR/><FONT POINT-SIZE="10">Assigned membership</FONT>>, color="#16805c",fillcolor="#e8f6ef"];
+  it [label=<<B>IT AU</B><BR/><FONT POINT-SIZE="10">Assigned membership</FONT>>,color="#16805c",fillcolor="#e8f6ef"];
+  sales [label=<<B>Sales AU</B><BR/><FONT POINT-SIZE="10">Dynamic User: department = Sales</FONT>>,color="#b94444",fillcolor="#fff1f1"];
+  finUsers [label=<<B>Felicia Dennis</B><BR/><B>Freddy Diaz</B><BR/><FONT COLOR="#116b4f" POINT-SIZE="10">Freddy: reset succeeded</FONT>>,fillcolor="#f5faf7"];
+  itUsers [label=<<B>IT Test User</B><BR/><FONT COLOR="#116b4f" POINT-SIZE="10">Enabled: reset succeeded</FONT><BR/><B>Caleb Dawson</B><BR/><FONT COLOR="#b94444" POINT-SIZE="10">Disabled: reset denied</FONT><BR/><FONT POINT-SIZE="10">India is also an IT AU member</FONT>>,fillcolor="#f5faf7"];
+  saleUsers [label=<<B>Sally Davis</B><BR/><FONT COLOR="#b94444" POINT-SIZE="10">Reset denied</FONT>>,fillcolor="#fff8f8"];
+  note [shape=plain, label=<<FONT POINT-SIZE="10" COLOR="#536579">No directory-wide Helpdesk Administrator role assigned in this lab.<BR/>AU scope is a management boundary; operation-specific restrictions still apply.</FONT>>];
+  tenant -> india [color="#b7c4d3", arrowhead=none];
+  india -> finance [label="Scoped role", color="#16805c",fontcolor="#16805c"];
+  india -> it [label="Scoped role", color="#16805c",fontcolor="#16805c"];
+  india -> sales [label="No role", style=dashed,color="#b94444",fontcolor="#b94444",arrowhead=tee];
+  {rank=same; finance; it; sales;}
+  finance -> finUsers [arrowhead=none,color="#a7b6c6"];
+  it -> itUsers [arrowhead=none,color="#a7b6c6"];
+  sales -> saleUsers [arrowhead=none,color="#a7b6c6"];
+  {rank=same; finUsers; itUsers; saleUsers;}
+  finUsers -> note [style=invis]; itUsers -> note [style=invis]; saleUsers -> note [style=invis];
+}
