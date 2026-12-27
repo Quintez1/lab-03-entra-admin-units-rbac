@@ -1,7 +1,7 @@
 # Lab 03 | Administrative Units & Scoped RBAC
 
 **Microsoft Entra ID · Identity & Access Management Portfolio**  
-**Author:** Quintez Pearson | **Completed:** December 27, 2026 | **Environment:** Dedicated lab tenant
+**Author:** Quintez Pearson
 
 ## Project overview
 
