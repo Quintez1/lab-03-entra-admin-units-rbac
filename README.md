@@ -1,4 +1,4 @@
-# Lab 03 | Administrative Units & Scoped RBAC
+# Lab 3: Administrative Units & Scoped RBAC
 
 **Microsoft Entra ID · Identity & Access Management Portfolio**  
 **Author:** Quintez Pearson
